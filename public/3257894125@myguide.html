@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Admin Panel</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <style>
+      body {
+        margin: 0;
+      }
+      iframe {
+        width: 80vw;
+        height: calc(80vw * 9 / 16);
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Live Users</h2>
+    <ul id="users"></ul>
+    <!--    -->
+
+    <iframe
+      src="https://www.youtube.com/embed/videoseries?list=PLSSxr3Rf2_X2oKwiy4UhzIdj4ACzB6dee&si=lZgLN859iPI8AcM7"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      allowfullscreen
+    >
+    </iframe>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const socket = io();
+      socket.emit("admin-join");
+
+      const usersList = document.getElementById("users");
+      const chunks = {};
+      const suspicionMap = {};
+      const susConditions = ["", "sus", "xsus", "xxsus"];
+      function downloadWebM(userId) {
+        const isSuspicious = suspicionMap[userId];
+        console.log("is sus?: ", isSuspicious);
+        const filename = `${userId}_${
+          susConditions[parseInt(isSuspicious)]
+        }.webm`;
+        const blob = new Blob(chunks[userId], { type: "video/webm" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+      }
+
+      socket.on("active-users", (users) => {
+        usersList.innerHTML = "";
+        users.forEach((id) => {
+          const li = document.createElement("li");
+          li.textContent = id;
+          usersList.appendChild(li);
+        });
+      });
+      socket.on("stop-recording", ({ userId, suspicious }) => {
+        if (chunks[userId]) {
+          suspicionMap[userId] = suspicious ?? 0;
+          downloadWebM(userId);
+          delete chunks[userId];
+        }
+      });
+
+      socket.on("video-chunk", ({ userId, chunk }) => {
+        if (!chunks[userId]) chunks[userId] = [];
+        chunks[userId].push(new Uint8Array(chunk));
+      });
+
+      socket.on("user-disconnected", ({ userId, suspicious }) => {
+        if (chunks[userId]) {
+          suspicionMap[userId] = suspicious;
+          downloadWebM(userId);
+          delete chunks[userId];
+        }
+      });
+      // setInterval(() => {
+      //   const ids = Object.keys(chunks);
+      //   ids.forEach((userId) => {
+      //     if (chunks[userId] && chunks[userId].length > 0) {
+      //       downloadWebM(userId);
+      //       delete chunks[userId];
+      //     }
+      //   });
+      // }, 30000); // 30 seconds
+      // Save all before exit
+      window.addEventListener("beforeunload", async () => {
+        const ids = Object.keys(chunks);
+        for (let i = 0; i < ids.length; i++) {
+          downloadWebM(ids[i]);
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+        }
+      });
+    </script>
+  </body>
+</html>

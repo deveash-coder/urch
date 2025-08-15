@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>URch</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="user.css" />
+  </head>
+  <body class="unscroll">
+    <div class="white"></div>
+    <div class="black"></div>
+
+    <img class="logo" src="/logo.png" alt="" />
+
+    <div class="before slide">
+      <div class="container">
+        <h2>Before we start</h2>
+        <ol id="notes">
+          <li>
+            You must allow sharing your <b>entire screen</b> with a pinned
+            <b>visible taskbar</b> showing no pinned apps.
+          </li>
+          <li>Accessing other tabs, windows, or apps is prohibited.</li>
+          <li>Using more than one monitor leads to disqualification.</li>
+          <li>Opening Developer Tools or switching tabs is forbidden.</li>
+          <li>Closing or refreshing the exam page ends your session.</li>
+
+          <li>
+            Camera access is required; <b>your hands must be visible</b> at
+            least 50% of the time.
+          </li>
+          <li>
+            Use only Google Chrome or Microsoft Edge. Special browsers are not
+            allowed.
+          </li>
+          <li>Disable all extensions and screen overlays.</li>
+          <li>Your screen, camera, and activity will be recorded.</li>
+          <li>
+            Once you submit the form, <b>don't click on anything</b> and close
+            the tab to finish your exam.
+          </li>
+          <li>Cheating by AI tools or communication is forbidden.</li>
+          <li>Do not disconnect Wi-Fi, sleep, or shut down your device.</li>
+          <li>You can use a hard scientific calculator, not a software one.</li>
+          <li>
+            Camera and screen permissions must stay active until the exam ends.
+          </li>
+          <li>The exam closes automatically after <b>90 minutes</b>.</li>
+        </ol>
+        <button class="next disabled">I agree to these rules.</button>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="container">
+        <h2>Permissions</h2>
+        <video
+          src="https://res.cloudinary.com/drsg8lcbn/video/upload/v1752576816/Permissions_1_gljo3o.mp4"
+          autoplay
+          loop
+          muted
+        ></video>
+        <button class="next disabled">I understand!</button>
+      </div>
+    </div>
+    <div class="emailcont slide">
+      <div class="container">
+        <h2>Enter your email to begin the exam</h2>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          required
+        />
+        <p id="warnerror" class="hidden"></p>
+        <p>
+          The email must be the same email you added in the registration form.
+        </p>
+        <button id="startBtn" class="next">Start now!</button>
+      </div>
+    </div>
+
+    <div class="exam slide">
+      <!-- <h3 id="timer"></h3>
+      <div class="countdown-wrapper">
+        <div class="time-text" id="time">Time left: 10:00</div>
+        <div class="bar-container">
+          <div class="countdown-bar" id="bar" style="width: 100%"></div>
+        </div>
+      </div> -->
+
+      <div id="examContainer" class="examContainer">
+        <div class="container">
+          <!-- <iframe
+            id="examFrame"
+            src="https://tally.so/embed/mJjxx7?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+            width="100%"
+            height="100%"
+            frameborder="0"
+          ></iframe> -->
+          <!-- <iframe
+            id="examFrame"
+            src="https://docs.google.com/forms/d/e/1FAIpQLScYWRK4nplfd9NeXcr6ELkMea5FYwg83XHANGPRyWLBNS_UiA/viewform?embedded=true"
+            width="100%"
+            height="100%"
+          ></iframe> -->
+        </div>
+      </div>
+    </div>
+    <div class="notification">
+      <img src="/cancel.png" alt="cancel" />
+      <span class="msg">You has already entered the exam!</span>
+    </div>
+    <div class="credits">
+      <span
+        >This website is made by ❤️ with
+        <a target="_blank" href="https://linktr.ee/_Ahmed_Samy_">Ahmed Samy</a></span
+      >
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="user.js"></script>
+  </body>
+</html>
